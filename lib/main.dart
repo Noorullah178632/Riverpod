@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_journey/view/api_get_view.dart';
 
 import 'package:riverpod_journey/view/stream_provider.dart';
 
@@ -26,7 +27,7 @@ class MyApp extends StatelessWidget {
         // tested with just a hot reload.
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: StreamProviderView(),
+      home: ApiGetView(),
     );
   }
 }

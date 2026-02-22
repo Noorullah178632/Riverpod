@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_journey/view_model/get_api_view_model.dart';
 
 class ApiGetView extends ConsumerStatefulWidget {
   const ApiGetView({super.key});
@@ -20,7 +21,28 @@ class _ApiGetViewState extends ConsumerState<ApiGetView> {
         title: Text("Get Api through Riverpod "),
         centerTitle: true,
       ),
-      body: Text("data"),
+      body: Center(
+        child: Consumer(
+          builder: (context, r, child) {
+            final ref = r.watch(apiProvider);
+            return ref.when(
+              data: (data) => ListView.builder(
+                itemCount: data.length,
+                itemBuilder: (context, item) {
+                  final apiItem = data[item];
+                  return ListTile(
+                    trailing: Text(apiItem["id"].toString()),
+                    title: Text(apiItem["title"]),
+                    leading: Text(apiItem["body"]),
+                  );
+                },
+              ),
+              error: (stack, error) => Text("Error :${error.toString()} "),
+              loading: () => CircularProgressIndicator(),
+            );
+          },
+        ),
+      ),
     );
   }
 }
