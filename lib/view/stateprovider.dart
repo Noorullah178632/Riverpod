@@ -7,7 +7,7 @@ final counterProvider = StateProvider<int>((ref) {
 final switchProvider = StateProvider<bool>((ref) => false);
 
 class Stateprovider extends ConsumerStatefulWidget {
-  const Stateprovider({super.key});
+  const Stateprovider(int Function(dynamic ref) param0, {super.key});
 
   @override
   ConsumerState<Stateprovider> createState() => _StateproviderState();

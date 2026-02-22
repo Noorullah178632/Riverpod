@@ -14,7 +14,9 @@ class _ApiGetViewState extends ConsumerState<ApiGetView> {
   Widget build(BuildContext context) {
     return Scaffold(
       floatingActionButton: FloatingActionButton(
-        onPressed: () {},
+        onPressed: () {
+          ref.invalidate(apiProvider);
+        },
         child: Icon(Icons.add),
       ),
       appBar: AppBar(
@@ -26,6 +28,7 @@ class _ApiGetViewState extends ConsumerState<ApiGetView> {
           builder: (context, r, child) {
             final ref = r.watch(apiProvider);
             return ref.when(
+              skipLoadingOnRefresh: false,
               data: (data) => ListView.builder(
                 itemCount: data.length,
                 itemBuilder: (context, item) {
